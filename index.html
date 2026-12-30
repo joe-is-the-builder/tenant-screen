@@ -44,8 +44,8 @@ button{cursor:pointer;border:0;background:none;text-align:left}
 .w ul{padding:0}.w li{list-style:none;font-size:.9em;line-height:1.22;padding:.2em 0}
 .w li small{display:block;font-size:.74em;color:#c8d4e2}
 .notices li:first-child{font-size:1.02em;font-weight:600}.notices li:first-child small{font-weight:400}
-.task{display:flex;gap:.6em}.ring{flex:none;width:1.05em;height:1.05em;border:.1em solid #a9cdf2;border-radius:50%;margin-top:.08em}
-.done .ring{background:#7ed6a5;border-color:#7ed6a5}.done span{color:#c8d4e2}
+.task{display:flex;gap:.6em;width:100%;line-height:inherit;border-radius:.5em}.todo li{padding:0}.task{padding:.2em 0}.ring{flex:none;width:1.05em;height:1.05em;border:.1em solid #a9cdf2;border-radius:50%;margin-top:.08em}
+.done .ring{background:#7ed6a5;border-color:#7ed6a5;position:relative}.done .ring:after{content:"";position:absolute;left:.27em;top:.06em;width:.2em;height:.46em;border:solid #07111f;border-width:0 .13em .13em 0;transform:rotate(42deg)}.done span{color:#c8d4e2}
 .when{display:flex;justify-content:space-between;gap:.6em}.when em{font-style:normal;color:#ffd48a;white-space:nowrap}
 .hello .in{display:flex;align-items:center;font-size:1.9em;font-weight:600;letter-spacing:-.02em}
 .photo .in{border-radius:min(1em,22px);background:center/cover;transition:background-image 1s}
@@ -73,14 +73,20 @@ button{cursor:pointer;border:0;background:none;text-align:left}
 #win h1{font-size:1.65em;line-height:1.1;letter-spacing:-.015em}
 #win header button,.chips button,.pg button,.set button,.zoom button{background:rgba(150,205,255,.2);border:0;border-radius:99px;padding:.5em 1.05em;min-height:44px;white-space:nowrap}
 #body{flex:1;min-height:0;overflow:auto;padding:.3em 1.4em 1.4em;user-select:none;display:flex;flex-direction:column;scrollbar-width:none}
-.tiles{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em;margin:.5em 0 1.1em}
+.tiles{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:.8em;margin:.5em 0 1.1em}
 .tiles button{display:flex;flex-direction:column;overflow:hidden;background:rgba(170,214,255,.1);border-radius:1.5em;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3),inset 0 1.2em 2.4em rgba(200,235,255,.1);transition:background .25s,transform .25s}
 .tiles button:hover{background:rgba(170,214,255,.18)}.tiles button:active{transform:scale(.975)}
 .tiles i{flex:1;min-height:0;margin:.55em .55em 0;border-radius:1.05em;background:rgba(6,20,42,.42);display:grid;place-items:center;overflow:hidden}
-.tiles i svg{width:100%;height:100%}.tiles .sat{background:url(site.svg) 88% 51%/250% auto}
+.tiles i svg{width:100%;height:100%}.tiles .sat{background:url(site.svg) 100% 52%/160% auto}
 .tiles span{padding:.75em 1em 1em;font-size:1.12em;font-weight:600;line-height:1.15}
 .tiles small{display:block;font-size:.76em;font-weight:400;color:#c6d8ea;margin-top:.25em}
-.slim .tiles{gap:.55em;margin:.2em 0 .8em}.slim .tiles small{display:none}.slim .tiles button{border-radius:1.15em}.slim .tiles i{margin:.4em .4em 0;border-radius:.85em}.slim .tiles span{font-size:.95em;padding:.55em .3em .7em;text-align:center;min-height:3.6em;display:grid;place-items:center}
+.slim .tiles{gap:.55em;margin:.2em 0 .8em}.slim .tiles small{display:none}.slim .tiles button{flex-direction:row;align-items:center;border-radius:1.15em}.slim .tiles i{flex:0 0 44%;align-self:stretch;margin:.4em 0 .4em .4em;border-radius:.85em}.slim .tiles .sat{background-size:300% auto;background-position:88% 51%}.slim .tiles span{font-size:.98em;padding:.3em .5em}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4em,1fr));gap:.7em;margin:1.1em 0}
+.rooms button{min-height:4.2em;font-size:1.2em;font-weight:600;text-align:center;border-radius:1.1em;background:rgba(170,214,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);transition:background .2s,transform .2s}
+.rooms button:hover{background:rgba(170,214,255,.24)}.rooms button:active{transform:scale(.96)}.rooms [aria-pressed=true]{background:#cfe5fb;color:#07111f}
+.slim .rooms{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;margin:.7em 0}.slim .rooms button{min-height:3.1em}
+.lead{font-size:1.15em;color:#d6e4f2}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5em;padding-bottom:2.5em}.empty svg{width:min(13em,46%);max-height:52%}.empty b{font-size:1.35em}.empty p{color:#c6d8ea}
 .set{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}
 .set p{flex-basis:100%}.set p,.note{font-size:.9em;color:#c6d8ea}.note{margin-bottom:.5em}
 .set [aria-pressed=true],.set .go{background:#cfe5fb!important;color:#07111f;font-weight:600}
@@ -224,7 +230,8 @@ const TM={Dawn:[.05,-7,5],Day:[.72,0,12],Sunset:[.015,-3,19],Night:[-.4,-9,22]};
 const FC=[['sun',34,19,0],['sun',37,21,0],['part',30,20,10],['storm',25,17,80],['rain',22,14,70]];
 let wx='Cloudy',tm='Sunset';
 // ---------- blocks: what each draws, its natural size in em, smallest size in cells ----------
-const L=(a,b)=>`<li>${a}${b?`<small>${b}</small>`:''}</li>`,T=(a,b,d)=>`<li class="task ${d?'done':''}"><i class="ring"></i><span>${a}<small>${b}</small></span></li>`,R=(a,b)=>`<li class="when">${a} <em>${b}</em></li>`;
+const L=(a,b)=>`<li>${a}${b?`<small>${b}</small>`:''}</li>`,R=(a,b)=>`<li class="when">${a} <em>${b}</em></li>`;
+const ROOMS=['R1','R2','R3','L1','L2','W1','W2'];let tasks=[{n:'Clean the kitchen',r:'R2',w:'by tonight'},{n:'Sweep the back path',r:'L1',w:'by Saturday'},{n:'Empty the lint filter',r:'R3',w:'by Friday',d:'R3'}],task=0;
 let notices=[['Water off Friday, 9 to 11 am','A plumber is fixing the laundry tap.'],['Red bin lids are for general waste','']];
 const HI={map:'<path d="M4 9l9-4 10 4 9-4v22l-9 4-10-4-9 4zM13 5v22M23 9v22"/>',guide:'<path d="M9 4h13l6 6v22H9zM22 4v6h6M13 17h11M13 23h11"/>',cup:'<path d="M5 5h26v26H5zM5 18h26M18 5v26M14 11v2M22 11v2M14 23v2M22 23v2"/>'};
 const hi=k=>`<svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${HI[k]}</svg>`;
@@ -234,7 +241,7 @@ const B={
  hours:{n:'Next 14 hours',s:[34,4.2],m:[7,2],c:'num',h:hours},
  days:{n:'Next 5 days',s:[34,6],alt:[-4.9,'short',[19,6.4]],m:[6,2],c:'num',h:el=>FC.map((f,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);const sh=el.classList.contains('short');return`<div class="day"><h3>${!i&&!sh?'Tomorrow':d.toLocaleDateString('en-AU',{weekday:sh?'short':'long'})}</h3><svg viewBox="0 0 48 48">${IC[f[0]]}</svg><p>${f[1]}°<span>${f[2]}°</span></p><small>Rain ${f[3]}%</small></div>`}).join('')},
  notices:{n:'Notices',g:1,keep:1,s:[18,7.3],m:[5,3],h:()=>'<h2>Notices</h2><ul>'+notices.map(a=>L(...a)).join('')+'</ul>'},
- todo:{n:'To do',g:1,s:[18,8.9],m:[5,3],h:()=>'<h2>To do</h2><ul>'+T('Clean the kitchen','R2, by tonight')+T('Sweep the back path','L1, by Saturday')+T('Empty the lint filter','R3, done',1)+'</ul>'},
+ todo:{n:'To do',g:1,s:[18,8.9],m:[5,3],h:()=>'<h2>To do</h2><ul>'+tasks.map((t,i)=>`<li><button class="task ${t.d?'done':''}" data-t="${i}"><i class="ring"></i><span>${t.n}<small>${t.d?'Done by '+t.d:t.r+', '+t.w}</small></span></button></li>`).join('')+'</ul>'},
  remind:{n:'Reminders',g:1,s:[18,5.3],m:[5,2],h:()=>'<h2>Reminders</h2><ul>'+R('Bins out','Tonight')+R('Room checks','Mon, 10 am')+'</ul>'},
  photo:{n:'Photo frame',s:[10,8],m:[3,3],h:()=>''},
  hello:{n:'Welcome message',s:[16,3],m:[4,1],h:()=>'Welcome home'}};
@@ -290,15 +297,17 @@ const GU=['<h2>House guide</h2><p><b>Quiet time</b> is 10 pm to 7 am. Please use
 const chips=(o,s)=>o.map(k=>`<button data-c="${k}" aria-pressed="${k==s}">${k}</button>`).join('');
 const MENU='<svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 17L18 6l13 11M9 15v15h18V15M15 30v-8h6v8"/></svg>',CROSS='<svg viewBox="0 0 36 36" stroke="#fff" stroke-width="3.500" stroke-linecap="round" aria-hidden="true"><path d="M9 9l18 18M27 9L9 27"/></svg>';
 const on=v=>`aria-pressed="${!!v}"`;
-const ART={guide:'<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-7 100 110)"><rect x="48" y="42" width="100" height="134" rx="7" fill="#8fb4d8"/></g><g transform="rotate(3 100 110)"><rect x="52" y="38" width="100" height="136" rx="7" fill="#f6f9fc"/><path d="M66 60h46" stroke="#17598f" stroke-width="8" stroke-linecap="round"/><path d="M66 82h70M66 96h62M66 110h70M66 132h54M66 146h66" stroke="#b7c7d8" stroke-width="5" stroke-linecap="round"/></g></svg>',
+const ART={start:'<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M34 176V96l66-54 66 54v80z" fill="#8fb4d8"/><path d="M22 104l78-66 78 66" fill="none" stroke="#f6f9fc" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M78 176v-52q0-6 6-6h32q6 0 6 6v52z" fill="#ffd48a"/><circle cx="112" cy="148" r="4" fill="#17598f"/><path d="M66 178h68l10 14H56z" fill="#5fb6c9"/></svg>',guide:'<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-7 100 110)"><rect x="48" y="42" width="100" height="134" rx="7" fill="#8fb4d8"/></g><g transform="rotate(3 100 110)"><rect x="52" y="38" width="100" height="136" rx="7" fill="#f6f9fc"/><path d="M66 60h46" stroke="#17598f" stroke-width="8" stroke-linecap="round"/><path d="M66 82h70M66 96h62M66 110h70M66 132h54M66 146h66" stroke="#b7c7d8" stroke-width="5" stroke-linecap="round"/></g></svg>',
 cup:'<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M22 98h156M22 172h156" stroke="#8fb4d8" stroke-width="7" stroke-linecap="round"/><path d="M42 94V58q0-7 6-10V34h14v14q6 3 6 10v36z" fill="#5fb6c9"/><path d="M42 68h26v14H42z" fill="#f6f9fc"/><path d="M84 94V52h30v42z" fill="#f6f9fc"/><path d="M82 42h34v11H82z" fill="#e39bc4"/><path d="M130 94V50q0-6 6-6h22q6 0 6 6v44z" fill="#ffd48a"/><path d="M130 62h34v14h-34z" fill="#f6f9fc"/><path d="M36 168v-32h58v32q0 0-6 0H42q-6 0-6 0z" fill="#8aa3bd"/><path d="M30 130h70v8H30zM59 122h12v8H59z" fill="#c4d3e2"/><path d="M112 168l5-40h32l5 40z" fill="#5fb6c9"/><path d="M116 128q17-34 34 0" fill="none" stroke="#c4d3e2" stroke-width="4"/><path d="M168 168v-58" stroke="#ffd48a" stroke-width="5" stroke-linecap="round"/><path d="M160 168v-18h16v18z" fill="#e39bc4"/></svg>'};
 const PG={
- home:['Around the house',()=>`<div class="tiles"><button data-p="map"><i class="sat"></i><span>Site map<small>Find your way around</small></span></button><button data-p="guide"><i>${ART.guide}</i><span>House guide<small>House rules and help</small></span></button><button data-p="cup"><i>${ART.cup}</i><span>Shared cupboard<small>Cleaning and cooking</small></span></button></div><p class="note">For trying the mock-up. Tenants won't see these.</p><div class="set home-set"><button class="go" data-do="demo">${demo?'Stop demo':'Play demo'}</button><button data-do="own">Owner view</button><button data-do="full">Full screen</button></div>`],
+ home:['Around the house',()=>`<div class="tiles"><button data-p="map"><i class="sat"></i><span>Site map<small>Find your way around</small></span></button><button data-p="guide"><i>${ART.guide}</i><span>House guide<small>House rules and help</small></span></button><button data-p="cup"><i>${ART.cup}</i><span>Shared cupboard<small>Cleaning and cooking</small></span></button><button data-p="start"><i>${ART.start}</i><span>House tutorial<small>New here? Start with this</small></span></button></div><p class="note">For trying the mock-up. Tenants won't see these.</p><div class="set home-set"><button class="go" data-do="demo">${demo?'Stop demo':'Play demo'}</button><button data-do="own">Owner view</button><button data-do="full">Full screen</button></div>`],
  tools:['Your screen',()=>{const a=Object.keys(B).filter(k=>!lay[k]);return`<div class="set"><p>Background</p><button data-do="live" ${on(!photos)}>Live weather</button><button data-do="pics" ${on(photos)}>Photos</button><button data-do="file">Add your photos</button></div><div class="set"><p>${a.length?'Add a block':'Every block is already on the screen.'}</p>${a.map(k=>`<button data-a="${k}">${B[k].n}</button>`).join('')}</div><div class="set"><p>Hold a block to move it. Drag its yellow corner to resize it.</p><button data-do="reset">Reset layout</button><button class="go" data-do="done">Done</button></div>`}],
  map:['Site map',()=>`<div class="map" id="map"><div class="land"><img src="site.svg" alt="Sample map of a house and yard"><i class="line"></i>${Object.keys(PL).map(k=>`<button class="pin" data-c="${k}" aria-label="${k}" style="left:${PL[k][0]*100}%;top:${PL[k][1]*100}%"><b>${k}</b></button>`).join('')}</div><div class="zoom"><button data-z="1.5" aria-label="Zoom in">+</button><button data-z=".667" aria-label="Zoom out">−</button></div><cite>Sample map</cite></div><p id="say"></p><div class="chips">${chips(Object.keys(PL),place_)}</div>`],
+ start:['House tutorial',()=>`<div class="empty">${ART.start}<b>Nothing here yet</b><p>The basics and house rules for new tenants will go here.</p></div>`],
+ who:[()=>tasks[task].n,()=>{const t=tasks[task];return`<p class="lead">${t.d?'Done by '+t.d+'. Wrong room? Pick the right one.':'Which room finished it?'}</p><div class="rooms">${ROOMS.map(k=>`<button data-r="${k}" aria-pressed="${k==t.d}">${k}</button>`).join('')}</div>${t.d?'<div class="set"><button data-r="">Not done yet</button></div>':''}`}],
  cup:['Shared cupboard',()=>`<div class="chips">${chips(['All','Cleaning','Cooking'],cat)}</div><div class="items">${IT.filter(i=>cat=='All'||i[2]==cat).map(i=>`<button data-go="${i[4]}"><span><b>${i[0]}</b><small>${i[1]}</small></span><i class="${ST[i[3]][0]}">${ST[i[3]][1]}</i></button>`).join('')}</div>`],
  guide:['House guide',()=>`<div class="pages" id="pp" tabindex="0">${GU.map(g=>`<article>${g}</article>`).join('')}</div><div class="pg"><button data-pg="-1">Previous</button><span id="pn">Page 1 of 3</span><button data-pg="1">Next</button></div>`]};
-function open(p){page=p;$('toast').hidden=true;const b=$('body');$('wt').textContent=PG[p][0];b.innerHTML=PG[p][1]();b.scrollTop=0;$('back').hidden=p=='home'||p=='tools';
+function open(p){page=p;$('toast').hidden=true;const b=$('body');$('wt').textContent=typeof PG[p][0]=='string'?PG[p][0]:PG[p][0]();b.innerHTML=PG[p][1]();b.scrollTop=0;$('back').hidden=p=='home'||p=='tools'||p=='who';
  $('fab').innerHTML=CROSS;$('fab').setAttribute('aria-label','Close');$('fab').setAttribute('aria-expanded',true);place();$('win').classList.add('on');
  if(p=='map'){mapOn();spotOn(place_)}
  if(p=='guide'){const q=$('pp');q.onscroll=()=>$('pn').textContent=`Page ${Math.round(q.scrollLeft/q.clientWidth)+1} of 3`}
@@ -311,12 +320,14 @@ $('win').addEventListener('scroll',wake,true);
 $('win').addEventListener('pointerdown',wake);
 const DO={own:()=>{play(false);view(true)},done:()=>view(false),demo:()=>{shut();play(!demo)},full,live:()=>{bg(false);open('tools')},pics:()=>{bg(true);open('tools')},file:()=>$('file').click(),reset:()=>{lay=copy(DEF[mode][2]);save();render();open('tools')}};
 $('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.do)DO[d.do]();else if(d.p)open(d.p);else if(d.a)add(d.a);else if(d.z)zoom(+d.z);
+ if('r'in d){const t=tasks[task];t.d=d.r;fill('todo');shut();say(d.r?`${t.n}: done by ${d.r}.`:`${t.n}: not done yet.`)}
+ else if(d.do)DO[d.do]();else if(d.p)open(d.p);else if(d.a)add(d.a);else if(d.z)zoom(+d.z);
  else if(d.c&&page=='map'){spotOn(d.c);if(!b.classList.contains('pin')){mv.x=PL[d.c][0];mv.y=PL[d.c][1];mv.z=Math.max(mv.z,2.4);land()}}
  else if(d.c){cat=d.c;open('cup');$('body').querySelector(`[data-c="${d.c}"]`).focus({preventScroll:true})}
  else if(d.go){place_=d.go;mv={x:PL[d.go][0],y:PL[d.go][1],z:2.8};open('map')}
  else if(d.pg){const q=$('pp');q.scrollBy({left:d.pg*q.clientWidth,behavior:still?'auto':'smooth'})}};
-grid.addEventListener('click',e=>{const x=e.target.closest('.x');if(own&&x){delete lay[x.parentNode.dataset.k];save();render()}});
+grid.addEventListener('click',e=>{const k=e.target.closest('[data-t]');if(k&&!own){task=+k.dataset.t;open('who');return}
+ const x=e.target.closest('.x');if(own&&x){delete lay[x.parentNode.dataset.k];save();render()}});
 // ---------- owner: hold, drag, resize, add, remove ----------
 const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
 const spot=(o,w,h,x=0,y=0)=>{let best=null,bd=1e9;for(let j=0;j<=rows-h;j++)for(let i=0;i<=cols-w;i++){const r=[i,j,w,h],d=(i-x)**2+(j-y)**2;if(d<bd&&!Object.values(o).some(q=>hit(q,r))){best=r;bd=d}}return best};
